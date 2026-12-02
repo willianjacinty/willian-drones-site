@@ -1,0 +1,27 @@
+WILLIAN DRONES — site inicial
+
+Arquivos:
+- index.html: página principal
+- assets/logo.png: sua logo
+
+O site já tem:
+- apresentação da empresa
+- serviços: imagens de drone, manutenção, vendas e acessórios
+- seção de catálogo pronta para receber produtos depois
+- botões de WhatsApp configurados para (42) 99977-9896
+
+Publicação gratuita:
+Uma opção é usar GitHub Pages, que hospeda sites estáticos gratuitamente e permite domínio próprio.
+1. Crie uma conta em https://github.com/
+2. Crie um repositório público chamado willian-drones-site.
+3. Envie o arquivo index.html e a pasta assets.
+4. Nas configurações do repositório, abra Pages e habilite a publicação pela branch main / root.
+5. Em Custom domain, informe williandrones.com.br.
+6. No painel onde seu domínio está registrado, configure os DNS conforme os registros que o GitHub Pages mostrar na documentação:
+   https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site
+7. Aguarde a propagação do DNS e habilite HTTPS em Pages.
+
+Importante:
+- Não altere os DNS antes de conferir as instruções do GitHub para o seu domínio.
+- O catálogo está propositalmente sem produtos, pois o estoque ainda será conferido.
+- Para cadastrar produtos, será necessário editar a página HTML ou pedir ajuda para atualizar o site.
