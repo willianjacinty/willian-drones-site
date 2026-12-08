@@ -5,5 +5,19 @@
     "caption": "Linda imagem da cidade mostrando a região do centro da cidade e uma das atraçoes turisticas IGREJA UCRANIANA.",
     "date": "2026-12-08",
     "visible": true
+  },
+  {
+    "title": "PREFEITURA MUNICIPAL",
+    "image": "/uploads/marco.jpg",
+    "caption": "Foto da prefeitura da cidade, Monumento do Marco Geodésico do Centro do Paraná e da camara de vereadores.",
+    "date": "2026-12-08",
+    "visible": true
+  },
+  {
+    "title": "PRAÇA DO REDONDO",
+    "image": "/uploads/redondo.jpg",
+    "caption": "Localizado na regiao do Centro, essa e uma das praças da cidade.",
+    "date": "2026-12-08",
+    "visible": true
   }
 ]
