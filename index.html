@@ -11,7 +11,7 @@
 <body>
 <header><div class="wrap"><nav>
   <a class="brand" href="#inicio"><img src="logo.png" alt="WILLIAN DRONES"><span>WILLIAN DRONES</span></a>
-  <div class="links"><a href="#servicos">Serviços</a><a href="#apps">Aplicativos</a><a href="#regiao">Região atendida</a><a href="#contato">Contato</a></div>
+  <div class="links"><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#apps">Aplicativos</a><a href="#regiao">Região atendida</a><a href="#contato">Contato</a></div>
 </nav></div></header>
 <main>
   <section class="hero" id="inicio"><div class="wrap hero-grid">
@@ -35,6 +35,12 @@
     </div>
   </div></section>
 
+
+  <section id="trabalhos"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Nosso trabalho</div><h2>Trabalhos recentes</h2><p class="muted">Fotos de serviços, imagens aéreas, equipamentos e novidades da WILLIAN DRONES.</p></div>
+    <div class="gallery-grid" id="gallery-list"><p class="muted">Carregando publicações...</p></div>
+  </div></section>
+
   <section class="catalog" id="apps"><div class="wrap">
     <div class="section-head"><div class="eyebrow">Aplicativos para Smart TVs</div><h2>Ativação com lista</h2><p class="muted"> APLICATIVOS para TVSMART: SAMSUNG - LG - ROKUTV - PHILCO - PHILIPS - TCL </p></div>
     <div class="app-list"><span>Max Player</span><span>BrasilIPTV</span><span>HDPlayer</span><span>SeePlayer</span><span>Flex Player</span></div>
@@ -55,4 +61,26 @@
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> WILLIAN DRONES. Todos os direitos reservados.</span><span>www.williandrones.com.br</span></div></footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+(async function(){
+ const area=document.getElementById('gallery-list');
+ try {
+  const response=await fetch('data/gallery.json?v='+Date.now());
+  if(!response.ok) throw new Error('Não foi possível carregar as publicações');
+  const items=await response.json();
+  area.innerHTML='';
+  if(!Array.isArray(items)||items.length===0){area.innerHTML='<p class="muted">Em breve, novidades e trabalhos realizados pela WILLIAN DRONES.</p>';return;}
+  items.filter(item=>item && item.image && item.visible!==false).forEach(item=>{
+   const card=document.createElement('article'); card.className='gallery-card';
+   const img=document.createElement('img'); img.src=item.image; img.alt=item.title||'Trabalho WILLIAN DRONES'; img.loading='lazy';
+   const body=document.createElement('div'); body.className='gallery-copy';
+   const title=document.createElement('h3'); title.textContent=item.title||'Trabalho realizado';
+   const caption=document.createElement('p'); caption.textContent=item.caption||'';
+   body.append(title,caption); card.append(img,body); area.append(card);
+  });
+  if(!area.children.length) area.innerHTML='<p class="muted">Em breve, novidades e trabalhos realizados pela WILLIAN DRONES.</p>';
+ } catch(error){ area.innerHTML='<p class="muted">As novidades estarão disponíveis em breve.</p>'; }
+})();
+</script>
+
 </body></html>
