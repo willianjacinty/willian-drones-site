@@ -20,3 +20,14 @@ section{padding:66px 0}.section-head{max-width:680px;margin-bottom:28px}p{margin
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-logo{max-width:280px;grid-row:1}.hero{padding-top:42px}.cards{grid-template-columns:repeat(2,1fr)}.links{gap:12px}}
 @media(max-width:520px){.brand img{width:48px}.brand{font-size:13px}.links{font-size:12px}.cards{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column}.map-frame{height:320px}}
+
+
+/* Galeria de trabalhos editáveis pelo Pages CMS */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gallery-card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#151e2c,#0d131e)}
+.gallery-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#111827}
+.gallery-copy{padding:16px 18px 18px}
+.gallery-copy h3{margin:0 0 7px;font-size:18px}
+.gallery-copy p{margin:0;color:var(--muted);font-size:14px;white-space:pre-wrap}
+@media(max-width:800px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gallery-grid{grid-template-columns:1fr}}
