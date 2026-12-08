@@ -1,0 +1,34 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: gallery
+    label: Fotos e trabalhos
+    type: file
+    path: data/gallery.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: image
+        label: Foto
+        type: image
+        required: true
+      - name: caption
+        label: Legenda
+        type: text
+      - name: date
+        label: Data
+        type: date
+      - name: visible
+        label: Mostrar no site
+        type: boolean
+        default: true
+
+settings:
+  content:
+    merge: true
