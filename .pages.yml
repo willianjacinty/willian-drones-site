@@ -29,6 +29,32 @@ content:
         type: boolean
         default: true
 
+  - name: products
+    label: Produtos
+    type: file
+    path: data/products.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Nome do produto
+        type: string
+        required: true
+      - name: image
+        label: Foto do produto
+        type: image
+        required: true
+      - name: price
+        label: Preço (ex.: R$ 499,00 ou Consulte)
+        type: string
+      - name: description
+        label: Descrição
+        type: text
+      - name: visible
+        label: Mostrar no site
+        type: boolean
+        default: true
+
 settings:
   content:
     merge: true
