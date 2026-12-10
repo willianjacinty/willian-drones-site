@@ -11,7 +11,7 @@
 <body>
 <header><div class="wrap"><nav>
   <a class="brand" href="#inicio"><img src="logo.png" alt="WILLIAN DRONES"><span>WILLIAN DRONES</span></a>
-  <div class="links"><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#apps">Aplicativos</a><a href="#regiao">Região atendida</a><a href="#redes-sociais">Redes sociais</a><a href="#contato">Contato</a></div>
+  <div class="links"><a href="#servicos">Serviços</a><a href="#produtos">Produtos</a><a href="#trabalhos">Trabalhos</a><a href="#apps">Aplicativos</a><a href="#regiao">Região atendida</a><a href="#redes-sociais">Redes sociais</a><a href="#contato">Contato</a></div>
 </nav></div></header>
 <main>
   <section class="hero" id="inicio"><div class="wrap hero-grid">
@@ -35,6 +35,12 @@
     </div>
   </div></section>
 
+
+
+  <section id="produtos" class="products-section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Conheça nosso catálogo</div><h2>Nossos Produtos</h2><p class="muted">Confira alguns produtos disponíveis. Para comprar ou tirar dúvidas, fale diretamente conosco pelo WhatsApp.</p></div>
+    <div class="products-grid" id="products-list"><p class="muted">Carregando produtos...</p></div>
+  </div></section>
 
   <section id="trabalhos"><div class="wrap">
     <div class="section-head"><div class="eyebrow">Nosso trabalho</div><h2>Trabalhos recentes</h2><p class="muted">Fotos de serviços, imagens aéreas, equipamentos e novidades da WILLIAN DRONES.</p></div>
@@ -82,6 +88,34 @@
   });
   if(!area.children.length) area.innerHTML='<p class="muted">Em breve, novidades e trabalhos realizados pela WILLIAN DRONES.</p>';
  } catch(error){ area.innerHTML='<p class="muted">As novidades estarão disponíveis em breve.</p>'; }
+})();
+</script>
+
+
+<script>
+(async function(){
+ const area=document.getElementById('products-list');
+ if(!area) return;
+ try {
+  const response=await fetch('data/products.json?v='+Date.now());
+  if(!response.ok) throw new Error('Não foi possível carregar os produtos');
+  const items=await response.json();
+  area.innerHTML='';
+  if(!Array.isArray(items)||items.length===0){area.innerHTML='<p class="muted">Estamos preparando nosso catálogo. Em breve, novos produtos por aqui!</p>';return;}
+  items.filter(item=>item && item.image && item.visible!==false).forEach(item=>{
+   const card=document.createElement('article'); card.className='product-card';
+   const img=document.createElement('img'); img.src=item.image; img.alt=item.title||'Produto WILLIAN DRONES'; img.loading='lazy';
+   const body=document.createElement('div'); body.className='product-copy';
+   const title=document.createElement('h3'); title.textContent=item.title||'Produto';
+   body.append(title);
+   if(item.description){const desc=document.createElement('p');desc.textContent=item.description;body.append(desc);}
+   if(item.price){const price=document.createElement('p');price.className='product-price';price.textContent=item.price;body.append(price);}
+   const message='Olá! Tenho interesse no produto: '+(item.title||'Produto')+(item.price?' - '+item.price:'')+'. Gostaria de mais informações.';
+   const buy=document.createElement('a');buy.className='btn product-buy';buy.href='https://wa.me/5542999779896?text='+encodeURIComponent(message);buy.target='_blank';buy.rel='noopener';buy.textContent='Comprar pelo WhatsApp';
+   body.append(buy);card.append(img,body);area.append(card);
+  });
+  if(!area.children.length) area.innerHTML='<p class="muted">Estamos preparando nosso catálogo. Em breve, novos produtos por aqui!</p>';
+ } catch(error){area.innerHTML='<p class="muted">Nosso catálogo estará disponível em breve.</p>';}
 })();
 </script>
 
